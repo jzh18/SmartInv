@@ -10,7 +10,7 @@ from numpy import random
 from numpy import random
 from glob import iglob
 
-RESULT_DIR = '/home/sallyjunsongwang/llmfz/results-20240124'
+RESULT_DIR = '/data/users/huaifeng/repos/llmfz/results-20240124'
 ONE_STEP = "onestep.json" 
 GPT4_DATA = "gpt4.jsonl"
 CONTEXTUALIZED = "context.txt"
@@ -139,7 +139,7 @@ def collectData(result_dir):
                 for f in files:
                         if f in target_files:
                                 full_path = os.path.join(root, f)
-                                subprocess.call(["mv", str(full_path), "/home/sallyjunsongwang/llmfz/train_data"])
+                                subprocess.call(["mv", str(full_path), "/data/users/huaifeng/repos/llmfz/train_data"])
 
 
 def main():

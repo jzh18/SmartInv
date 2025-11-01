@@ -24,7 +24,7 @@ from transformers import (
     DataCollatorForSeq2Seq,
 ) 
 from peft import (
-    prepare_model_for_int8_training, 
+    prepare_model_for_kbit_training, 
     LoraConfig, 
     get_peft_model, 
     PeftModel,
@@ -307,7 +307,7 @@ def onestep_tokenize_and_train_codellama():
     model, tokenizer = load_codellama()
     tokenized_train_dataset, tokenized_val_dataset = tokenize_dataset()
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
     output_dir = f"onestep-codellama"
 
     config = LoraConfig(
@@ -416,7 +416,7 @@ def contextual_tokenize_and_train_codellama(training_data, size=None):
     data = Dataset.from_list(paragraphs)                 
     tokenized_train_dataset = data.shuffle().map(lambda x: tokenize(x))
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
 
     config = LoraConfig(
         r=16,
@@ -620,7 +620,7 @@ def context_tokenize_and_train_llama(
     tokenized_val_dataset = test_data.shuffle().map(lambda y: tokenize(y))
     data = Dataset.from_list(paragraphs)            
     data = data.shuffle().map(lambda x: tokenize(x))
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
     model = get_peft_model(model, LoraConfig(
         r=lora_r,
         lora_alpha=lora_alpha,
@@ -731,7 +731,7 @@ def onestep_tokenize_and_train_llama(
     load_llama()
     tokenized_train_dataset, tokenized_val_dataset = tokenize_dataset()
     tokenizer.pad_token_id = 0
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
     model = get_peft_model(model, LoraConfig(
         r=lora_r,
         lora_alpha=lora_alpha,
@@ -777,7 +777,7 @@ def onestep_tokenize_and_train_falcon():
     model, tokenizer = load_falcon()
     tokenized_train_dataset, tokenized_val_dataset = tokenize_dataset()
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
     output_dir = f"onestep-falcon"
 
     config = LoraConfig(
@@ -883,7 +883,7 @@ def contextual_tokenize_and_train_falcon(training_data, size=None):
     tokenized_train_dataset = data.shuffle().map(lambda x: tokenize(x))
     tokenized_val_dataset = test_data.shuffle().map(lambda y: tokenize(y))
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
 
     config = LoraConfig(
         r=16,
@@ -956,7 +956,7 @@ def onestep_tokenize_and_train_starcoder():
     model, tokenizer = load_starcoder()
     tokenized_train_dataset, tokenized_val_dataset = tokenize_dataset()
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
     output_dir = f"onestep-starcoder"
 
     config = LoraConfig(
@@ -1062,7 +1062,7 @@ def contextual_tokenize_and_train_starcoder(training_data, size=None):
     tokenized_train_dataset = data.shuffle().map(lambda x: tokenize(x))
     tokenized_val_dataset = test_data.shuffle().map(lambda y: tokenize(y))
     model.train() # put model back into training mode
-    model = prepare_model_for_int8_training(model)
+    model = prepare_model_for_kbit_training(model)
 
     config = LoraConfig(
         r=16,

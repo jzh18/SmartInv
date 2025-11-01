@@ -190,9 +190,12 @@ def cleaned_contract(contract_file):
 def model_guided_verify(contract_file, contract_name, invariants_set, flags):
 	start = time.now()
 	if flags is None:
-		runcmd(f"dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} /contractInfer /inlineDepth:100", verbose=True)
+		print(f"CLR_OPENSSL_VERSION_OVERRIDE=1.1 dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} /contractInfer /inlineDepth:100")
+		runcmd(f"CLR_OPENSSL_VERSION_OVERRIDE=1.1 dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} /contractInfer /inlineDepth:100", verbose=True)
 	else:
-		runcmd(f"dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} {flags}", verbose=True)
+		print("Else")
+		print(f"CLR_OPENSSL_VERSION_OVERRIDE=1.1 dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} {flags}")
+		runcmd(f"CLR_OPENSSL_VERSION_OVERRIDE=1.1 dotnet /content/verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} {flags}", verbose=True)
 	with open("./boogie.txt") as f:
 		lines = f.readlines()
 		for line in lines:
@@ -272,6 +275,7 @@ def full_auto_model_guided_verify(contract_file, contract_name, try_flag, flags)
 						return 0, elapsed
 
 def run_verifier(dir, contract_file, contract_name, verbose=False, *args, **kwargs):
+		print(f"dotnet ./verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} /contractInfer /inlineDepth:100")
 		process = subprocess.Popen(
 				f"dotnet ./verisol/bin/Debug/VeriSol.dll {contract_file} {contract_name} /contractInfer /inlineDepth:100",
 				stdout = subprocess.PIPE,

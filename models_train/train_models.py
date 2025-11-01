@@ -117,7 +117,7 @@ class SupervisedDataset(Dataset):
         super(SupervisedDataset, self).__init__()
         logging.warning("Loading data...")      
         data = utils.jload(data_path)
-        sources = [f"{example['user_input']}{tokenizer.eos_token}" for example in data]
+        sources = [f"{example['prompt']}{tokenizer.eos_token}" for example in data]
         targets = [f"{example['completion']}{tokenizer.eos_token}" for example in data]
         if tokenizer.pad_token is None:
             tokenizer.add_special_tokens({'pad_token': '[PAD]'})
